@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run the standalone logic tests (no Xcode test target required).
-# Usage: ./scripts/run-tests.sh
+# Usage: ./scripts/run-tests.sh [--overlay]
 set -e
 
 cd "$(dirname "$0")/.."
@@ -16,3 +16,12 @@ swiftc -parse-as-library -sdk "$SDK" \
 
 echo "Running tests..."
 "$OUT"
+
+# Optional because creating windows requires a graphical login session.
+if [[ "${1:-}" == "--overlay" ]]; then
+    swiftc -parse-as-library -sdk "$SDK" \
+        MouseHighlighter/Core/{Geometry,MouseEventMonitor,SettingsManager}.swift \
+        MouseHighlighter/{Overlay,Highlights,ClickEffects}/*.swift \
+        Tests/OverlayTests.swift -o "$OUT-overlay"
+    "$OUT-overlay"
+fi

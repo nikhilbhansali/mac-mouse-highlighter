@@ -17,6 +17,8 @@ final class OverlayWindowController {
         for screen in NSScreen.screens {
             createOverlayWindow(for: screen)
         }
+        // Polling only reports changes. New views need the current location immediately.
+        updateMousePosition(NSEvent.mouseLocation)
     }
 
     private func createOverlayWindow(for screen: NSScreen) {
@@ -88,6 +90,10 @@ final class OverlayWindowController {
     }
 
     func setHighlightsVisible(_ visible: Bool) {
+        // The cursor may have changed displays while polling was stopped.
+        if visible {
+            updateMousePosition(NSEvent.mouseLocation)
+        }
         for (_, view) in highlightViews {
             view.setHighlightVisible(visible)
         }
