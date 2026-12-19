@@ -2,10 +2,10 @@ import Cocoa
 import Combine
 
 final class HighlightView: NSView, AnimationControllerDelegate {
-    private var mousePosition: NSPoint = .zero
+    private(set) var mousePosition: NSPoint = .zero
     private var lastMousePosition: NSPoint = .zero
     private var isHighlightVisible: Bool = true
-    private var isMouseOnScreen: Bool = false
+    private(set) var isMouseOnScreen: Bool = false
 
     private var activeClickEffects: [ClickEffectState] = []
     private let animationController = AnimationController()
